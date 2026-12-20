@@ -1,0 +1,19 @@
+server {
+    listen ${NGINX_PORT};
+    server_name localhost;
+
+    root ${SITE_ROOT};
+    index index.html;
+
+    access_log /var/log/nginx/access.log;
+    error_log /var/log/nginx/error.log ${LOG_LEVEL};
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    error_page 404 /404.html;
+    location = /404.html {
+        internal;
+    }
+}

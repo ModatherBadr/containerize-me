@@ -1,0 +1,7 @@
+{
+  "name": "containerize-me",
+  "private": true,
+  "scripts": {
+    "build": "esbuild script.js --minify --outfile=dist/script.js"
+  }
+}

@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    ports:
+      - "${NGINX_PORT}:${NGINX_PORT}"
+    environment:
+      - NGINX_PORT=${NGINX_PORT}
+      - SITE_ROOT=${SITE_ROOT}
+      - LOG_LEVEL=${LOG_LEVEL}
+    volumes:
+      - nginx-logs:/var/log/nginx
+    restart: unless-stopped
+
+volumes:
+  nginx-logs:
