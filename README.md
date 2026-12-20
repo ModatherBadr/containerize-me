@@ -59,3 +59,5 @@ docker compose up -d
 ##Nginx Configuration Explanation
 
 default.conf.template defines a server block listening on ${NGINX_PORT} with root ${SITE_ROOT} and index index.html. try_files $uri $uri/ =404; serves existing files/directories and returns 404 for missing paths. A custom error_page 404 /404.html; serves the static 404.html file.
+
+Verified locally with Docker Compose on WSL Ubuntu.
